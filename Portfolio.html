@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huzaifa Chohan — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #0e0d0b;
+    --bg2: #161410;
+    --fg: #f0ede6;
+    --fg2: #a09b92;
+    --accent: oklch(0.72 0.14 52);
+    --accent2: oklch(0.62 0.10 200);
+    --border: rgba(240,237,230,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CURSOR */
+  .cursor { position: fixed; pointer-events: none; z-index: 9999; mix-blend-mode: difference; }
+  .cursor-dot { width: 8px; height: 8px; background: var(--fg); border-radius: 50%; transform: translate(-50%,-50%); transition: transform 0.1s; }
+  .cursor-ring { width: 36px; height: 36px; border: 1px solid rgba(240,237,230,0.5); border-radius: 50%; transform: translate(-50%,-50%); transition: all 0.15s ease; }
+  .cursor-dot, .cursor-ring { position: fixed; pointer-events: none; z-index: 9999; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 24px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.3s, backdrop-filter 0.3s;
+  }
+  nav.scrolled { background: rgba(14,13,11,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; font-weight: 400; font-size: 18px; letter-spacing: 1px; }
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a { color: var(--fg2); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; letter-spacing: 0.02em; }
+  .nav-links a:hover { color: var(--fg); }
+  .nav-cta {
+    background: var(--accent); color: #0e0d0b; text-decoration: none;
+    padding: 10px 22px; border-radius: 100px; font-size: 13px; font-weight: 600;
+    transition: opacity 0.2s, transform 0.2s; 'Bebas Neue', sans-serif;
+  }
+  .nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute; width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, oklch(0.72 0.14 52 / 0.12) 0%, transparent 70%);
+    pointer-events: none; transform: translate(-50%,-50%);
+    transition: left 0.4s ease, top 0.4s ease;
+  }
+  .hero-inner { display: grid; grid-template-columns: 1fr 380px; gap: 80px; align-items: center; max-width: 1200px; width: 100%; margin: 0 auto; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(240,237,230,0.06); border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 100px; font-size: 13px; color: var(--fg2);
+    margin-bottom: 28px; font-weight: 500;
+  }
+  .hero-badge .dot { width: 7px; height: 7px; background: #4ade80; border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.2)} }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; font-weight: 400;
+    font-size: clamp(48px, 6vw, 82px); line-height: 1.0; letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+  h1 .line { overflow: hidden; display: block; }
+  h1 .line span { display: block; transform: translateY(100%); opacity: 0; animation: slideUp 0.8s cubic-bezier(0.16,1,0.3,1) forwards; }
+  h1 .line:nth-child(1) span { animation-delay: 0.1s; }
+  h1 .line:nth-child(2) span { animation-delay: 0.2s; }
+  h1 .line:nth-child(3) span { animation-delay: 0.3s; }
+  @keyframes slideUp { to { transform: translateY(0); opacity: 1; } }
+  .accent-text { color: var(--accent); }
+  .hero-sub { color: var(--fg2); font-size: 18px; max-width: 480px; margin-bottom: 40px; line-height: 1.7; opacity: 0; animation: fadeIn 0.8s 0.6s forwards; }
+  @keyframes fadeIn { to { opacity: 1; } }
+  .hero-actions { display: flex; gap: 16px; opacity: 0; animation: fadeIn 0.8s 0.8s forwards; }
+  .btn-primary {
+    background: var(--accent); color: #0e0d0b; text-decoration: none;
+    padding: 14px 28px; border-radius: 100px; font-size: 15px; font-weight: 600;
+    'Bebas Neue', sans-serif; transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent; color: var(--fg); text-decoration: none;
+    padding: 14px 28px; border-radius: 100px; font-size: 15px; font-weight: 500;
+    border: 1px solid var(--border); transition: border-color 0.2s, transform 0.2s;
+  }
+  .btn-secondary:hover { border-color: rgba(240,237,230,0.25); transform: translateY(-2px); }
+
+  /* PROFILE PHOTO */
+  .hero-photo-wrap {
+    position: relative; opacity: 0; animation: fadeIn 1s 0.4s forwards;
+  }
+  .hero-photo {
+    width: 100%; aspect-ratio: 1/1; border-radius: 24px; object-fit: cover;
+    filter: grayscale(20%);
+    border: 1px solid var(--border);
+  }
+  .photo-tag {
+    position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%);
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 100px;
+    padding: 8px 18px; white-space: nowrap; font-size: 13px; color: var(--fg2);
+    font-weight: 500;
+  }
+  .photo-tag strong { color: var(--fg); }
+
+  /* STATS */
+  #stats {
+    padding: 80px 48px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stats-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4,1fr); gap: 0; }
+  .stat-item { padding: 40px; border-right: 1px solid var(--border); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; font-size: clamp(36px, 4vw, 56px); font-weight: 400;
+    letter-spacing: 1px; color: var(--fg); line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-num .stat-accent { color: var(--accent); }
+  .stat-label { font-size: 14px; color: var(--fg2); line-height: 1.4; max-width: 160px; }
+
+  /* SECTION HEADERS */
+  section { padding: 100px 48px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag { font-size: 12px; color: var(--accent); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 20px; }
+  h2 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; font-weight: 400; font-size: clamp(32px, 4vw, 54px); letter-spacing: 1px; line-height: 1.05; }
+
+  /* ABOUT */
+  #about .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-top: 60px; }
+  .about-left h2 { margin-bottom: 28px; }
+  .about-left p { color: var(--fg2); font-size: 17px; line-height: 1.8; margin-bottom: 16px; }
+  .services-grid { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .service-card { background: var(--bg2); padding: 28px; }
+  .service-card h4 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; font-size: 16px; font-weight: 400; margin-bottom: 8px; }
+  .service-card p { font-size: 14px; color: var(--fg2); line-height: 1.6; }
+
+  /* EXPERIENCE */
+  #experience { background: var(--bg2); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    border-top: 1px solid var(--border); padding: 36px 0;
+    cursor: pointer; transition: opacity 0.2s;
+  }
+  .exp-item:last-child { border-bottom: 1px solid var(--border); }
+  .exp-top { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 40px; }
+  .exp-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .exp-company { font-size: 12px; color: var(--accent); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .exp-period { font-size: 12px; color: var(--fg2); border: 1px solid var(--border); padding: 3px 10px; border-radius: 100px; }
+  .exp-title { font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; font-size: clamp(18px, 2.5vw, 26px); font-weight: 400; letter-spacing: 1px; }
+  .exp-toggle { width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--fg2); font-size: 18px; transition: transform 0.3s, background 0.2s; flex-shrink: 0; margin-top: 8px; }
+  .exp-item.open .exp-toggle { transform: rotate(45deg); background: var(--accent); color: #0e0d0b; border-color: var(--accent); }
+  .exp-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.16,1,0.3,1); }
+  .exp-item.open .exp-body { max-height: 600px; }
+  .exp-body ul { padding: 24px 0 8px; display: flex; flex-direction: column; gap: 8px; }
+  .exp-body li { font-size: 15px; color: var(--fg2); padding-left: 20px; position: relative; line-height: 1.6; }
+  .exp-body li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 12px; top: 4px; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-top: 60px; background: var(--border); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+  .project-card {
+    background: var(--bg); position: relative; overflow: hidden;
+    aspect-ratio: 4/3; cursor: pointer;
+  }
+  .project-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); filter: brightness(0.7); }
+  .project-card:hover img { transform: scale(1.05); }
+  .project-info {
+    position: absolute; bottom: 0; left: 0; right: 0; padding: 32px;
+    background: linear-gradient(transparent, rgba(14,13,11,0.92));
+    transform: translateY(8px); transition: transform 0.3s;
+  }
+  .project-card:hover .project-info { transform: translateY(0); }
+  .project-tag { font-size: 11px; color: var(--accent); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+  .project-name { font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; font-size: 22px; font-weight: 400; letter-spacing: 1px; }
+  .project-arrow { position: absolute; top: 24px; right: 24px; width: 40px; height: 40px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0.8); transition: opacity 0.3s, transform 0.3s; }
+  .project-card:hover .project-arrow { opacity: 1; transform: scale(1); }
+
+  /* SKILLS */
+  #skills { background: var(--bg2); }
+  .skills-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 60px; }
+  .skill-group h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; font-size: 14px; font-weight: 400; color: var(--fg2); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px; }
+  .skills-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill-tag {
+    background: rgba(240,237,230,0.05); border: 1px solid var(--border);
+    padding: 8px 16px; border-radius: 100px; font-size: 14px; color: var(--fg2);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .skill-tag:hover { background: rgba(240,237,230,0.1); color: var(--fg); border-color: rgba(240,237,230,0.15); }
+  .tools-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* CONTACT */
+  #contact { text-align: center; padding: 120px 48px; }
+  .contact-inner { max-width: 700px; margin: 0 auto; }
+  #contact h2 { font-size: clamp(40px, 6vw, 80px); margin-bottom: 24px; }
+  #contact p { color: var(--fg2); font-size: 18px; margin-bottom: 48px; }
+  .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 8px;
+    text-decoration: none; font-size: 14px; font-weight: 500;
+    padding: 12px 24px; border-radius: 100px; transition: all 0.2s;
+  }
+  .contact-link.email { background: var(--accent); color: #0e0d0b; }
+  .contact-link.email:hover { opacity: 0.85; transform: translateY(-2px); }
+  .contact-link.web { border: 1px solid var(--border); color: var(--fg2); }
+  .contact-link.web:hover { border-color: rgba(240,237,230,0.2); color: var(--fg); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 24px 48px; display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-size: 13px; color: var(--fg2); }
+
+  /* REVEAL ANIMATIONS */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-d1 { transition-delay: 0.1s; }
+  .reveal-d2 { transition-delay: 0.2s; }
+  .reveal-d3 { transition-delay: 0.3s; }
+  .reveal-d4 { transition-delay: 0.4s; }
+
+  /* TWEAKS PANEL */
+  #tweaks-panel {
+    display: none; position: fixed; bottom: 24px; right: 24px; z-index: 200;
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px; width: 240px; backdrop-filter: blur(20px);
+  }
+  #tweaks-panel h4 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; font-size: 13px; font-weight: 400; margin-bottom: 16px; letter-spacing: 0.05em; color: var(--fg2); text-transform: uppercase; }
+  .tweak-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .tweak-row label { font-size: 12px; color: var(--fg2); }
+  .tweak-row input[type=color] { width: 100%; height: 32px; border: 1px solid var(--border); border-radius: 8px; background: none; cursor: pointer; }
+  .tweak-row select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--fg); padding: 6px 10px; border-radius: 8px; font-size: 13px; }
+  .tweak-toggle { display: flex; gap: 8px; }
+  .tweak-toggle button { flex: 1; padding: 8px; font-size: 12px; border-radius: 8px; border: 1px solid var(--border); background: none; color: var(--fg2); cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+  .tweak-toggle button.active { background: var(--accent); color: #0e0d0b; border-color: var(--accent); }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    #hero { padding: 100px 24px 60px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-photo-wrap { max-width: 280px; margin: 0 auto; }
+    section { padding: 80px 24px; }
+    #stats { padding: 60px 24px; }
+    .stats-grid { grid-template-columns: repeat(2,1fr); }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+    #about .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-cols { grid-template-columns: 1fr; gap: 40px; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">HC</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+  </div>
+  <a href="mailto:huzaifa.chohan89@gmail.com" class="nav-cta">Get in touch</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow" id="heroGlow"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Available for new roles
+      </div>
+      <h1>
+        <span class="line"><span style="font-family:'Bebas Neue',sans-serif">Amazon & E-com</span></span>
+        <span class="line"><span style="font-family:'Bebas Neue',sans-serif">Specialist<span class="accent-text">.</span></span></span>
+        <span class="line"><span style="font-family:'Bebas Neue',sans-serif">Content Creator<span class="accent-text">.</span></span></span>
+      </h1>
+      <p class="hero-sub">I grow brands on Amazon and TikTok through data-driven PPC, FBA operations, and high-converting visual content.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">View my work</a>
+        <a href="#experience" class="btn-secondary">My experience</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <img src="https://framerusercontent.com/images/DNayiSNAXOarbK1wLt0uChLfnnc.jpg" alt="Huzaifa Chohan" class="hero-photo">
+      <div class="photo-tag">Preston, UK &nbsp;·&nbsp; <strong>Open to remote</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-num"><span class="stat-accent">£</span><span data-count="500" data-suffix="+">0</span><span class="stat-accent">/mo</span></div>
+      <div class="stat-label">Attributed sales growth in 3 months</div>
+    </div>
+    <div class="stat-item reveal reveal-d1">
+      <div class="stat-num"><span data-count="1.34" data-suffix="x" data-decimal="true">0</span></div>
+      <div class="stat-label">ROAS achieved on optimised campaigns</div>
+    </div>
+    <div class="stat-item reveal reveal-d2">
+      <div class="stat-num"><span data-count="451" data-suffix="K+">0</span></div>
+      <div class="stat-label">Ad impressions driven across campaigns</div>
+    </div>
+    <div class="stat-item reveal reveal-d3">
+      <div class="stat-num"><span data-count="14.98" data-suffix="%" data-decimal="true">0</span></div>
+      <div class="stat-label">Conversion rate on active campaign days</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <div class="section-tag">About</div>
+        <h2>Results-driven across Amazon, TikTok & beyond.</h2>
+        <p style="margin-top:28px;">I'm an Amazon PPC and e-commerce specialist with a strong background in content creation and videography. I manage full-funnel campaigns across B2B and B2C product lines — from keyword strategy to listing rewrites to paid media.</p>
+        <p>I also produce commercial video and image content for Amazon, TikTok Shop, and social media — blending data with creativity to move the needle on real business outcomes.</p>
+      </div>
+      <div class="reveal reveal-d2">
+        <div class="services-grid">
+          <div class="service-card">
+            <h4>Amazon PPC & E-Commerce</h4>
+            <p>SP, SB, SD campaigns · ACOS/ROAS optimisation · FBA logistics · TikTok Shop & FBT fulfillment</p>
+          </div>
+          <div class="service-card">
+            <h4>Content & Videography</h4>
+            <p>Product video production · Amazon A+ / EBC content · Main image strategy · Listing photography</p>
+          </div>
+          <div class="service-card">
+            <h4>Strategy & Growth</h4>
+            <p>SEO listings & backend terms · B2B & B2C campaign strategy · Influencer & affiliate outreach · CRO</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="exp-header">
+      <div>
+        <div class="section-tag reveal">Experience</div>
+        <h2 class="reveal reveal-d1">Where I've worked.</h2>
+      </div>
+    </div>
+    <div class="exp-list">
+
+      <div class="exp-item open reveal">
+        <div class="exp-top">
+          <div>
+            <div class="exp-meta">
+              <span class="exp-company">Germ Clean</span>
+              <span class="exp-period">2025 — Present</span>
+            </div>
+            <div class="exp-title">Amazon E-commerce Executive & Videographer</div>
+          </div>
+          <div class="exp-toggle">+</div>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li>Managed 14+ Amazon PPC campaigns (auto, manual, exact, broad) — achieved up to 1.34x ROAS and 14.98% conversion rate on active days</li>
+            <li>Grew monthly attributed ad revenue from near-zero to £500+ within three months through bid adjustments and negative keyword strategy</li>
+            <li>Generated 451K+ ad impressions and drove 105+ attributed purchases across Sponsored Products</li>
+            <li>Rewrote SEO-optimised titles, bullet points and backend search terms — fixed indexing blockers suppressing search visibility</li>
+            <li>Set up and managed TikTok Shop storefront with FBT fulfilment; ran paid campaigns and coordinated affiliate/influencer outreach</li>
+            <li>Filmed and edited product videos for Amazon listings, TikTok Shop, and social media channels</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-top">
+          <div>
+            <div class="exp-meta">
+              <span class="exp-company">Duronic</span>
+              <span class="exp-period">2023 — 2025</span>
+            </div>
+            <div class="exp-title">Content Creator & Videographer</div>
+          </div>
+          <div class="exp-toggle">+</div>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li>Produced Amazon listing images, A+ content, and product photography across a consumer electronics catalogue</li>
+            <li>Filmed and edited product videos for Amazon and YouTube; optimised metadata with keyword-rich titles and tags</li>
+            <li>Designed thumbnails and gallery images that directly supported click-through and merchandising performance</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-top">
+          <div>
+            <div class="exp-meta">
+              <span class="exp-company">Imax Design Ltd</span>
+              <span class="exp-period">2021 — 2023</span>
+            </div>
+            <div class="exp-title">Social Media Manager</div>
+          </div>
+          <div class="exp-toggle">+</div>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li>Managed content calendars and scheduling across multiple social platforms; tracked engagement and reported on performance</li>
+            <li>Worked directly with clients on creative briefs and deliverables in a fast-paced agency environment</li>
+            <li>Produced supporting collateral (menus, brochures, banners) alongside the senior graphic designer</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-tag reveal">Projects</div>
+    <h2 class="reveal reveal-d1">Selected work.</h2>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <img src="https://framerusercontent.com/images/pNVcGrXibDB0HC3WMdfH8lOaVU.png" alt="Germ Clean">
+        <div class="project-arrow">↗</div>
+        <div class="project-info">
+          <div class="project-tag">Amazon E-Commerce</div>
+          <div class="project-name">Germ Clean</div>
+        </div>
+      </div>
+      <div class="project-card reveal reveal-d1">
+        <img src="https://framerusercontent.com/images/HQ1CfYYdoHSYBpYCKFAI1IdU8.png" alt="Duronic">
+        <div class="project-arrow">↗</div>
+        <div class="project-info">
+          <div class="project-tag">Content Creation</div>
+          <div class="project-name">Duronic</div>
+        </div>
+      </div>
+      <div class="project-card reveal reveal-d2">
+        <img src="https://framerusercontent.com/images/fMkMwoFu5oDDTcD9u4sC2z1obOA.png" alt="Social Beginning">
+        <div class="project-arrow">↗</div>
+        <div class="project-info">
+          <div class="project-tag">Brand Identity</div>
+          <div class="project-name">Social Beginning</div>
+        </div>
+      </div>
+      <div class="project-card reveal reveal-d3">
+        <img src="https://framerusercontent.com/images/9ZCG8r5Soot7qZlKpv35pRgQQPQ.png" alt="Vitalink">
+        <div class="project-arrow">↗</div>
+        <div class="project-info">
+          <div class="project-tag">Brand Identity</div>
+          <div class="project-name">Vitalink</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-tag reveal">Skills & Tools</div>
+    <h2 class="reveal reveal-d1">What I work with.</h2>
+    <div class="skills-cols">
+      <div class="skill-group reveal">
+        <h3>Specialisations</h3>
+        <div class="skills-tags">
+          <span class="skill-tag">Amazon PPC (SP, SB, SD)</span>
+          <span class="skill-tag">ACOS / ROAS Optimisation</span>
+          <span class="skill-tag">FBA Operations & Logistics</span>
+          <span class="skill-tag">TikTok Shop & FBT</span>
+          <span class="skill-tag">Keyword & Negative Targeting</span>
+          <span class="skill-tag">SEO Listings & Backend Terms</span>
+          <span class="skill-tag">A+ / EBC Content Design</span>
+          <span class="skill-tag">CRO & Main Image Strategy</span>
+          <span class="skill-tag">B2B & B2C Campaign Strategy</span>
+          <span class="skill-tag">Product Videography & Editing</span>
+          <span class="skill-tag">Influencer & Affiliate Outreach</span>
+          <span class="skill-tag">Bid Management & Budgeting</span>
+        </div>
+      </div>
+      <div class="skill-group reveal reveal-d2">
+        <h3>Tools & Software</h3>
+        <div class="tools-row">
+          <span class="skill-tag">Amazon Seller Central</span>
+          <span class="skill-tag">Amazon Advertising Console</span>
+          <span class="skill-tag">TikTok Seller Centre</span>
+          <span class="skill-tag">Adobe Premiere Pro</span>
+          <span class="skill-tag">DaVinci Resolve</span>
+          <span class="skill-tag">After Effects</span>
+          <span class="skill-tag">Photoshop</span>
+          <span class="skill-tag">Illustrator</span>
+          <span class="skill-tag">Canva</span>
+          <span class="skill-tag">CapCut</span>
+          <span class="skill-tag">Microsoft Office</span>
+        </div>
+        <h3 style="margin-top:32px;">Education</h3>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px;">
+          <div>
+            <div style="font-size:15px;font-weight:500;">Level 3 Content Creator Apprenticeship <span style="color:var(--accent)">— Distinction</span></div>
+            <div style="font-size:13px;color:var(--fg2);">Apprentify · 2024</div>
+          </div>
+          <div>
+            <div style="font-size:15px;font-weight:500;">Digital Marketing Certificate</div>
+            <div style="font-size:13px;color:var(--fg2);">Google Skillshop · 2024</div>
+          </div>
+          <div>
+            <div style="font-size:15px;font-weight:500;">Creative Media Production</div>
+            <div style="font-size:13px;color:var(--fg2);">Newham Sixth Form College · 2019–2021</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-tag" style="text-align:center;">Contact</div>
+    <h2 class="reveal">Let's work<br>together<span style="color:var(--accent)">.</span></h2>
+    <p class="reveal reveal-d1">Open to e-commerce, content, and marketing roles. Based in Preston, UK — open to remote.</p>
+    <div class="contact-links reveal reveal-d2">
+      <a href="mailto:huzaifa.chohan89@gmail.com" class="contact-link email">huzaifa.chohan89@gmail.com</a>
+      <a href="https://www.huzaifachohan.com" target="_blank" class="contact-link web">huzaifachohan.com ↗</a>
+      <a href="tel:+447444188642" class="contact-link web">+44 7444 188642</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Huzaifa Chohan</p>
+  <p style="font-size:13px;color:var(--fg2);">Amazon PPC & E-commerce Specialist · Content Producer</p>
+</footer>
+
+<!-- TWEAKS PANEL -->
+<div id="tweaks-panel">
+  <h4>Tweaks</h4>
+  <div class="tweak-row">
+    <label>Accent colour</label>
+    <input type="color" id="tw-accent" value="#c47a2e">
+  </div>
+  <div class="tweak-row">
+    <label>Theme</label>
+    <div class="tweak-toggle">
+      <button id="tw-dark" class="active" onclick="setTheme('dark')">Dark</button>
+      <button id="tw-light" onclick="setTheme('light')">Light</button>
+    </div>
+  </div>
+  <div class="tweak-row">
+    <label>Font style</label>
+    <select id="tw-font" onchange="setFont(this.value)">
+      <option value="Syne">Syne (default)</option>
+      <option value="Space Grotesk">Space Grotesk</option>
+      <option value="Playfair Display">Playfair Display</option>
+    </select>
+  </div>
+</div>
+
+<script>
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accentColor": "#c2752e",
+  "theme": "dark",
+  "headingFont": "Syne"
+}/*EDITMODE-END*/;
+
+// CURSOR
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+  // hero glow
+  const glow = document.getElementById('heroGlow');
+  if(glow) { glow.style.left = mx + 'px'; glow.style.top = my + 'px'; }
+});
+function animRing() {
+  rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a, button, .exp-item, .project-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { ring.style.transform = 'translate(-50%,-50%) scale(2)'; ring.style.opacity = '0.5'; });
+  el.addEventListener('mouseleave', () => { ring.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.opacity = '1'; });
+});
+
+// NAV SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// REVEAL
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.15 });
+revealEls.forEach(el => revealObs.observe(el));
+
+// COUNTERS
+function animateCount(el, target, suffix, isDecimal, duration = 1600) {
+  const start = performance.now();
+  function step(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - t, 3);
+    const val = isDecimal ? (ease * target).toFixed(2) : Math.round(ease * target);
+    el.textContent = val + suffix;
+    if(t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const countObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      const el = e.target;
+      const target = parseFloat(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      const isDecimal = el.dataset.decimal === 'true';
+      animateCount(el, target, suffix, isDecimal);
+      countObs.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => countObs.observe(el));
+
+// EXPERIENCE ACCORDION
+document.querySelectorAll('.exp-item').forEach(item => {
+  item.querySelector('.exp-top').addEventListener('click', () => {
+    item.classList.toggle('open');
+  });
+});
+
+// TWEAKS
+function applyAccent(hex) {
+  document.documentElement.style.setProperty('--accent', hex);
+  document.getElementById('tw-accent').value = hex;
+}
+function setTheme(t) {
+  document.getElementById('tw-dark').classList.toggle('active', t === 'dark');
+  document.getElementById('tw-light').classList.toggle('active', t === 'light');
+  if(t === 'light') {
+    document.documentElement.style.setProperty('--bg', '#f5f3ef');
+    document.documentElement.style.setProperty('--bg2', '#ece9e3');
+    document.documentElement.style.setProperty('--fg', '#1a1813');
+    document.documentElement.style.setProperty('--fg2', '#6b6560');
+    document.documentElement.style.setProperty('--border', 'rgba(26,24,19,0.1)');
+    document.body.style.background = '#f5f3ef';
+  } else {
+    document.documentElement.style.setProperty('--bg', '#0e0d0b');
+    document.documentElement.style.setProperty('--bg2', '#161410');
+    document.documentElement.style.setProperty('--fg', '#f0ede6');
+    document.documentElement.style.setProperty('--fg2', '#a09b92');
+    document.documentElement.style.setProperty('--border', 'rgba(240,237,230,0.08)');
+    document.body.style.background = '#0e0d0b';
+  }
+  window.parent.postMessage({type:'__edit_mode_set_keys', edits:{theme:t}}, '*');
+}
+function setFont(f) {
+  document.querySelectorAll('h1,h2,h3,h4,.nav-logo,.btn-primary,.section-tag').forEach(el => el.style.fontFamily = `'${f}', sans-serif`);
+  window.parent.postMessage({type:'__edit_mode_set_keys', edits:{headingFont:f}}, '*');
+}
+document.getElementById('tw-accent').addEventListener('input', e => {
+  applyAccent(e.target.value);
+  window.parent.postMessage({type:'__edit_mode_set_keys', edits:{accentColor:e.target.value}}, '*');
+});
+
+// Apply saved defaults
+applyAccent(TWEAK_DEFAULTS.accentColor || '#c47a2e');
+
+// Tweaks panel visibility
+window.addEventListener('message', e => {
+  if(e.data?.type === '__activate_edit_mode') document.getElementById('tweaks-panel').style.display = 'block';
+  if(e.data?.type === '__deactivate_edit_mode') document.getElementById('tweaks-panel').style.display = 'none';
+});
+window.parent.postMessage({type: '__edit_mode_available'}, '*');
+</script>
+</body>
+</html>
